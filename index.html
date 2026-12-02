@@ -1314,7 +1314,45 @@
       @media print {
         .hero-portrait { box-shadow: none; }
       }
-    </style>
+    
+      /* ---- 2026-12-02 UI polish (Beru): small fixes from a live visual audit ---- */
+      /* Tighter section rhythm (was ~100-150px gaps) */
+      section.block { padding-top: 56px; }
+      /* About: use more of the width instead of a narrow column with dead space right */
+      #about .about-text { max-width: 78ch; }
+      /* Hero portrait: slightly smaller so it stops dominating the hero */
+      .hero-portrait { width: min(280px, 80vw); margin-top: 44px; }
+      /* Highlights: stop the staggered float (cards bobbed out of line) + reserve 2 lines for the value so all cards align */
+      .hero-stats .hstat { animation: none; display: flex; flex-direction: column; }
+      .hero-stats .hstat .v { min-height: 2.3em; }
+      /* Marquee: fade the edges so the clipped item reads as an intentional scroll, not cut-off text */
+      .marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+      /* Skill cards: size to content instead of stretching one card half-empty */
+      #tools .skill-grid { align-items: start; }
+      /* Services: reserve 2 lines for headings so the three bodies start level */
+      #services .svc-body h3 { min-height: 2.5em; }
+      /* Featured project: single column now the duplicated stack list is gone */
+      #project .project { grid-template-columns: 1fr; }
+      /* More projects: pin links to the card bottom so they sit level across cards */
+      #project .two-col .panel { display: flex; flex-direction: column; }
+      #project .two-col .panel p { flex: 1 0 auto; }
+      /* Education: size cards to content instead of leaving one half-empty */
+      #education .two-col { align-items: start; }
+      /* Experience: a real timeline rail with dots (the section is called a timeline) + dates with more presence */
+      #experience .timeline { position: relative; padding-left: 34px; }
+      #experience .timeline::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: 16px; width: 2px; background: var(--line); }
+      #experience .timeline .job { position: relative; }
+      #experience .timeline .job::before { content: ""; position: absolute; left: -31px; top: 36px; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px var(--bg); }
+      #experience .job .when { font-size: 13.5px; letter-spacing: .05em; }
+      /* Contact band: less empty space, stronger text/tile contrast on the bright green */
+      .contact-band, :root[data-theme="dark"] .contact-band { padding: 40px; margin-top: 64px; }
+      .contact-band p, :root[data-theme="dark"] .contact-band p { color: rgba(3, 19, 11, .88); }
+      .contact-band .contact-item, :root[data-theme="dark"] .contact-item { background: rgba(255, 255, 255, .32); border-color: rgba(3, 19, 11, .4); }
+      .contact-band .contact-item .label, :root[data-theme="dark"] .contact-item .label { color: rgba(3, 19, 11, .75); }
+      /* Footer: brighter copyright line, tighter gap */
+      footer { margin-top: 48px; }
+      .foot-inner span:first-child { color: var(--muted); }
+</style>
   </head>
   <body>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1585,19 +1623,11 @@
               <span class="node">Telegram + Web</span><span class="arrw" aria-hidden="true">→</span>
               <span class="node">FastAPI</span><span class="arrw" aria-hidden="true">→</span>
               <span class="node">Gemini AI</span><span class="arrw" aria-hidden="true">→</span>
-              <span class="node">PostgreSQL</span><span class="arrw" aria-hidden="true">·</span>
+              <span class="node">PostgreSQL</span><span class="arrw" aria-hidden="true">→</span>
               <span class="node">n8n orchestration</span>
             </div>
             <a class="gh-link" href="https://github.com/ANAS-alt-ctr" target="_blank" rel="noopener">See the work on GitHub ↗</a>
           </div>
-          <ul class="stack-list" aria-label="Project stack">
-            <li>Gemini AI</li>
-            <li>FastAPI</li>
-            <li>PostgreSQL</li>
-            <li>n8n workflows</li>
-            <li>Telegram + Web</li>
-            <li>Python</li>
-          </ul>
         </div>
         <h3 class="subhead reveal">More projects &amp; open source — Nov–Dec 2026</h3>
         <div class="two-col" style="margin-top: 12px;">
