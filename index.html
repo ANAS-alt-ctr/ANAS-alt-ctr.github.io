@@ -1340,9 +1340,9 @@
       #education .two-col { align-items: start; }
       /* Experience: a real timeline rail with dots (the section is called a timeline) + dates with more presence */
       #experience .timeline { position: relative; padding-left: 34px; }
-      #experience .timeline::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: 16px; width: 2px; background: var(--line); }
+      #experience .timeline::before { content: ""; display: block; position: absolute; left: 8px; top: 16px; bottom: 16px; width: 2px; background: color-mix(in srgb, var(--accent) 55%, transparent); }
       #experience .timeline .job { position: relative; }
-      #experience .timeline .job::before { content: ""; position: absolute; left: -31px; top: 36px; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px var(--bg); }
+      #experience .timeline .job::before { content: ""; display: block; position: absolute; left: -31px; top: 36px; width: 12px; height: 12px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 3px var(--bg); }
       #experience .job .when { font-size: 13.5px; letter-spacing: .05em; }
       /* Contact band: less empty space, stronger text/tile contrast on the bright green */
       .contact-band, :root[data-theme="dark"] .contact-band { padding: 40px; margin-top: 64px; }
